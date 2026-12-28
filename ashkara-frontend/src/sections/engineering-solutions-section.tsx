@@ -36,7 +36,7 @@ type Solution = {
 const solutions: Solution[] = [
   {
     title: "Final Year Project Development",
-    description: "Structured academic project builds with modern architecture, clean interfaces, and presentation-ready outcomes.",
+    description: "End-to-end BTech and MTech project builds with working source code, clean UI, and viva-ready architecture.",
     technologies: ["React", "Python", "IoT", "Cloud"],
     icon: GraduationCap,
     supportIcon: Layers3,
@@ -56,7 +56,7 @@ const solutions: Solution[] = [
   },
   {
     title: "Full Stack Web Applications",
-    description: "Portfolio-grade web applications with refined UI, scalable frontend structure, API-ready flows, and deployment paths.",
+    description: "Production-ready web apps built with React, Node.js, and MongoDB—complete with authentication, APIs, and hosting.",
     technologies: ["React", "Node", "MongoDB", "Tailwind"],
     icon: Globe2,
     supportIcon: Rocket,
@@ -76,23 +76,23 @@ const solutions: Solution[] = [
   },
   {
     title: "Documentation & Presentation Support",
-    description: "Professional documentation, diagrams, reports, and presentation structure for clear academic communication.",
+    description: "IEEE-format project reports, system architecture diagrams, and slide decks tailored for your final review.",
     technologies: ["Reports", "Diagrams", "Slides", "Research"],
     icon: FileText,
     supportIcon: Presentation,
     tone: "amber",
     image: "/images/solutions/documentation.webp",
-    href: "/?category=All#project-vault",
+    href: "/contact",
   },
   {
     title: "GitHub & Deployment Guidance",
-    description: "Repository setup, clean project handoff, deployment preparation, and guidance for sharing work professionally.",
+    description: "Clean GitHub repository setup, environment configuration, and live deployment on Vercel or Render.",
     technologies: ["GitHub", "Vercel", "CI/CD", "Readme"],
     icon: Github,
     supportIcon: Rocket,
     tone: "rose",
     image: "/images/solutions/github-deployment.webp",
-    href: "/?category=All#project-vault",
+    href: "/contact",
   },
 ];
 

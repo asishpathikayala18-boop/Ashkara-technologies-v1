@@ -86,7 +86,7 @@ const domains: Domain[] = [
     angle: 180,
     radius: 14,
     name: "Machine Learning",
-    iconPath: "/icons/engineering/robotics.svg",
+    iconPath: "/icons/engineering/machine learning.svg",
     imagePath: "/images/engineering/robotics.webp",
     description: "Build predictive models with structured data, evaluation pipelines, and practical deployment paths.",
     technologies: [
@@ -143,7 +143,7 @@ const domains: Domain[] = [
     angle: 135,
     radius: 22,
     name: "IoT",
-    iconPath: "/icons/engineering/cloud.svg",
+    iconPath: "/icons/engineering/electronics.svg",
     imagePath: "/images/engineering/internet-of-things.webp",
     description: "Connect devices, sensors, dashboards, and automation flows into real-world embedded systems.",
     technologies: [
@@ -231,7 +231,7 @@ const domains: Domain[] = [
     angle: 195,
     radius: 30,
     name: "Mechanical",
-    iconPath: "/icons/engineering/mechanical.svg",
+    iconPath: "/icons/engineering/mechanical .svg",
     imagePath: "/images/engineering/mechanical-engineering.webp",
     description: "Model, simulate, and present mechanical systems with automation-ready engineering thinking.",
     technologies: [
@@ -287,7 +287,7 @@ function MobileEngineeringUniverse({
         <div className="absolute inset-[-15px] rounded-full bg-neon-cyan/5 blur-xl animate-pulse" />
         {/* Subtle mobile particles */}
         <div className="absolute inset-[-10px] rounded-full border border-transparent border-t-neon-cyan/40 animate-[spin_2s_linear_infinite]" />
-        <img src="/brand/ashkara-logo.svg" alt="AshKara Core" className="size-12 drop-shadow-glow relative z-10" />
+        <img src="/brand/ashkara-logo.svg" alt="AshKara Core" className="size-12 rounded-full object-cover drop-shadow-glow relative z-10" />
       </button>
 
       {/* Domain Nodes in 2 Rings */}
@@ -740,7 +740,7 @@ export function EngineeringUniverseSection() {
                 {/* Glass Core Overlay */}
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/[0.05] to-transparent backdrop-blur-md" />
                 
-                <img src="/brand/ashkara-logo.svg" alt="AshKara Core" className="size-20 drop-shadow-[0_0_25px_rgba(255,255,255,1)] relative z-10" />
+                <img src="/brand/ashkara-logo.svg" alt="AshKara Core" className="size-20 rounded-full object-cover drop-shadow-[0_0_25px_rgba(255,255,255,1)] relative z-10" />
               </button>
 
               {/* Multi-Ring Orbits */}

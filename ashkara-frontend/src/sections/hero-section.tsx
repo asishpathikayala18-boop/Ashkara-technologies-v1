@@ -116,13 +116,13 @@ function RotatingTitle() {
   }, [shouldReduceMotion]);
 
   return (
-    <span className="inline-flex min-h-8 items-center overflow-hidden align-bottom text-neon-cyan sm:min-h-10">
+    <span className="inline-flex items-baseline text-neon-cyan leading-snug">
       <AnimatePresence mode="wait">
         <motion.span
           animate={{ opacity: 1, y: 0 }}
           className="inline-block"
-          exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -16 }}
-          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
+          exit={{ opacity: 0, y: shouldReduceMotion ? 0 : -10 }}
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
           key={rotatingTitles[activeIndex]}
           transition={{ duration: shouldReduceMotion ? 0 : 0.36, ease: [0.22, 1, 0.36, 1] }}
         >
@@ -633,10 +633,7 @@ export function HeroSection() {
                 Start My Project
               </CTAButton>
               <GlowButton href={siteConfig.whatsapp} icon={MessageCircle} variant="secondary">
-                Request Consultation
-              </GlowButton>
-              <GlowButton href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`} icon={PhoneCall} variant="outline">
-                Build With AshKara
+                Chat on WhatsApp
               </GlowButton>
             </motion.div>
             
