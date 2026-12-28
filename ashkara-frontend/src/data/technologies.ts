@@ -1,5 +1,6 @@
 export const TECHNOLOGIES = [
   "Python",
+  "Java",
   "TensorFlow",
   "React",
   "Node.js",

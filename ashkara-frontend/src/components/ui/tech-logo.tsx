@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { cn } from "../../utils/cn";
-import { Code2 } from "lucide-react"; // Fallback icon
+import { Code2, Cpu, Database, FileText, GitBranch, Globe, Layers, Server, Terminal } from "lucide-react";
 
 const logoAliases: Record<string, string> = {
   android: "android",
@@ -39,9 +39,17 @@ function normalizeTechnologyName(technology: string) {
   return technology.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function toLogoFileName(technology: string) {
-  const normalized = normalizeTechnologyName(technology);
-  return logoAliases[normalized] ?? normalized.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function getFallbackIcon(technology: string) {
+  const t = normalizeTechnologyName(technology);
+  if (t.includes("sql") || t.includes("db") || t.includes("mongo") || t.includes("data")) return Database;
+  if (t.includes("esp") || t.includes("iot") || t.includes("mqtt") || t.includes("sensor") || t.includes("hardware")) return Cpu;
+  if (t.includes("report") || t.includes("doc") || t.includes("slide") || t.includes("readme") || t.includes("research")) return FileText;
+  if (t.includes("git") || t.includes("ci/cd") || t.includes("vercel")) return GitBranch;
+  if (t.includes("node") || t.includes("express") || t.includes("spring") || t.includes("django") || t.includes("flask") || t.includes("fastapi") || t.includes("api")) return Server;
+  if (t.includes("python") || t.includes("c++") || t.includes("cpp")) return Terminal;
+  if (t.includes("diagram") || t.includes("ui") || t.includes("css")) return Layers;
+  if (t.includes("web") || t.includes("cloud")) return Globe;
+  return Code2;
 }
 
 type TechLogoProps = {
@@ -59,11 +67,12 @@ export function TechLogo({
   labelClassName,
   showLabel = true,
 }: TechLogoProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
-  
-  const logoName = toLogoFileName(technology);
-  const logoSrc = logoName.length > 0 ? `/logos/${logoName}.svg` : undefined;
+
+  const normalized = normalizeTechnologyName(technology);
+  const logoName = logoAliases[normalized];
+  const logoSrc = logoName ? `/logos/${logoName}.svg` : undefined;
+  const FallbackIcon = getFallbackIcon(technology);
 
   return (
     <div
@@ -71,7 +80,7 @@ export function TechLogo({
         "group relative inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#0B1120] px-3 py-2 transition-all duration-300 hover:border-white/20 hover:bg-white/5 hover:shadow-glass",
         className
       )}
-      title={technology} // Native tooltip
+      title={technology}
       aria-label={`${technology} technology`}
       role="img"
     >
@@ -80,16 +89,14 @@ export function TechLogo({
           src={logoSrc}
           alt={technology}
           loading="lazy"
-          onLoad={() => setIsLoaded(true)}
           onError={() => setHasError(true)}
           className={cn(
-            "size-5 object-contain opacity-0 transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-glass",
-            isLoaded && "opacity-100",
+            "size-5 object-contain transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-glass",
             iconClassName
           )}
         />
       ) : (
-        <Code2 className={cn("size-5 text-neon-cyan transition-transform duration-300 group-hover:scale-110", iconClassName)} aria-hidden="true" />
+        <FallbackIcon className={cn("size-5 text-neon-cyan transition-transform duration-300 group-hover:scale-110", iconClassName)} aria-hidden="true" />
       )}
       
       {showLabel && (

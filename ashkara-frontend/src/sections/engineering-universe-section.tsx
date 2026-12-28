@@ -50,7 +50,7 @@ const domains: Domain[] = [
     angle: 0,
     radius: 14,
     name: "Artificial Intelligence",
-    iconPath: "/icons/engineering/artificial-intelligence.svg",
+    iconPath: "/icons/engineering/artifical intellgence.svg",
     imagePath: "/images/engineering/artificial-intelligence.webp",
     description: "Design intelligent systems that reason, classify, recommend, and automate complex workflows.",
     technologies: [
@@ -143,7 +143,7 @@ const domains: Domain[] = [
     angle: 135,
     radius: 22,
     name: "IoT",
-    iconPath: "/icons/engineering/electronics.svg",
+    iconPath: "/logos/arduino.svg",
     imagePath: "/images/engineering/internet-of-things.webp",
     description: "Connect devices, sensors, dashboards, and automation flows into real-world embedded systems.",
     technologies: [
@@ -179,7 +179,7 @@ const domains: Domain[] = [
     angle: 315,
     radius: 22,
     name: "Cyber Security",
-    iconPath: "/icons/engineering/cybersecurity.svg",
+    iconPath: "/icons/engineering/cyber security.svg",
     imagePath: "/images/engineering/cyber-security.webp",
     description: "Explore secure systems, threat detection, ethical analysis, and defensive engineering projects.",
     technologies: [
@@ -342,8 +342,8 @@ function MobileEngineeringUniverse({
                 src={domain.iconPath} 
                 alt={domain.name}
                 className={cn(
-                  "size-7 relative z-10 transition-all duration-300",
-                  isSelected ? "brightness-[2.5] contrast-[1.2] drop-shadow-[0_0_15px_rgba(55,230,255,1)]" : "brightness-[2] contrast-[1.1]"
+                  "size-7 relative z-10 transition-all duration-300 brightness-0 invert",
+                  isSelected ? "opacity-100 drop-shadow-[0_0_15px_rgba(55,230,255,1)]" : "opacity-85"
                 )}
                 onError={(e) => { e.currentTarget.style.display = "none"; }}
               />

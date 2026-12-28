@@ -1,5 +1,6 @@
 import { FilterCategory } from "./categories";
 import { TechnologyType } from "./technologies";
+import { finalYearFullstackProjects } from "./final-year-fullstack-projects";
 
 export interface Project {
   id: string;
@@ -22,6 +23,7 @@ export interface Project {
 
 
 export const projectData: Project[] = [
+  ...finalYearFullstackProjects,
   {
     "id": "ai-medical-diagnosis",
     "title": "AI-Powered Medical Diagnosis System",
