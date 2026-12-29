@@ -51,15 +51,20 @@ const limiter = rateLimit({
 app.use(API_VERSION, limiter);
 
 // Parsing & Compression
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(compression());
+app.use(express.json({ limit: "2mb" }));
+app.use(express.urlencoded({ extended: true, limit: "2mb" }));
+app.use(compression({ threshold: 1024 }));
 
-// Logging
-app.use(morgan("dev"));
+// Logging (compact in production to reduce I/O overhead)
+app.use(morgan(process.env.NODE_ENV === "production" ? "tiny" : "dev"));
+
+// Fast Health Check Endpoint (useful for uptime / keep-alive pings)
+app.get("/health", (_req, res) => {
+  res.status(200).json({ status: "ok", uptime: Math.floor(process.uptime()) });
+});
 
 // Serve uploaded files as static with caching
-app.use("/uploads", express.static(UPLOAD_ROOT_PATH, { maxAge: '1d' }));
+app.use("/uploads", express.static(UPLOAD_ROOT_PATH, { maxAge: "7d", etag: true }));
 
 // Swagger Documentation
 setupSwagger(app);
