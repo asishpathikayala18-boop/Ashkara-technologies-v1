@@ -37,7 +37,7 @@ export default {
         "radial-grid":
           "radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.08) 1px, transparent 0)",
         "aurora":
-          "radial-gradient(circle at 18% 20%, rgb(0 163 255 / 0.18), transparent 28%), radial-gradient(circle at 78% 8%, rgb(139 92 246 / 0.18), transparent 32%), radial-gradient(circle at 65% 82%, rgb(45 212 191 / 0.12), transparent 26%)",
+          "radial-gradient(circle at 18% 20%, rgb(229 36 33 / 0.18), transparent 28%), radial-gradient(circle at 78% 8%, rgb(242 92 84 / 0.14), transparent 32%), radial-gradient(circle at 65% 82%, rgb(229 36 33 / 0.10), transparent 26%)",
       },
     },
   },

@@ -27,6 +27,8 @@ import {
 } from "react";
 import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { Container } from "../components/container";
+import { ProjectBanner } from "../components/ui/project-banner";
+import { getProjectOverview } from "../utils/project-overview";
 import { Section } from "../components/section";
 import { TechLogo } from "../components/ui/tech-logo";
 import { GlowButton } from "../components/ui/glow-button";
@@ -112,47 +114,42 @@ function ProjectCard({
       onMouseMove={handleMove}
       style={shouldReduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 900 }}
     >
-      <div className="relative h-48 w-full overflow-hidden bg-ink-950">
-        <div className="absolute inset-0 bg-gradient-to-br from-neon-blue/20 to-neon-violet/20 opacity-40 z-10" />
-        <img
-          alt={`${project.category} banner`}
-          className="absolute inset-0 h-full w-full object-cover transition duration-slow ease-premium group-hover:scale-105 transition duration-base ease-premium"
-          loading="lazy"
-          src={project.bannerImage}
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
+      <div className="relative h-48 w-full overflow-hidden bg-[#F7F7F7]">
+        <ProjectBanner
+          title={project.title}
+          category={project.category}
+          technologyLogos={project.technologyLogos}
+          variant="card"
         />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/40 to-transparent" />
       </div>
 
-      <div className="flex flex-1 flex-col p-5 pt-6 text-white">
+      <div className="flex flex-1 flex-col p-5 pt-5 bg-white text-[#1F1F1F]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-eyebrow font-medium uppercase text-neon-cyan">{project.engineeringBranch}</p>
-            <h3 className="mt-1.5 text-xl font-semibold leading-tight line-clamp-2">
+            <p className="text-eyebrow font-semibold uppercase text-[#E52421]">{project.engineeringBranch}</p>
+            <h3 className="mt-1.5 text-lg font-bold leading-tight line-clamp-2 text-[#111111]">
               {project.title}
             </h3>
           </div>
         </div>
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-white/70 flex-1">
+        <p className="mt-2.5 line-clamp-3 text-sm leading-6 text-[#525252] flex-1">
           {project.description}
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.technologyLogos.slice(0, 4).map((item, index) => (
+        <div className="mt-4 flex flex-wrap items-center gap-1.5">
+          {project.technologyLogos.slice(0, 3).map((item, index) => (
             <motion.div
               key={item}
               transition={{ delay: index * 0.025 }}
               whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-              className="flex items-center justify-center size-8 rounded-md bg-white/5 border border-white/10"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] px-2.5 py-1 border border-black/10"
             >
-              <TechLogo technology={item} showLabel={false} iconClassName="size-5" />
+              <TechLogo technology={item} showLabel={true} iconClassName="size-3.5 shrink-0" className="text-[11px] font-medium text-[#262626]" />
             </motion.div>
           ))}
-          {project.technologyLogos.length > 4 && (
-            <span className="flex items-center text-xs font-medium text-white/50 pl-1">
-              +{project.technologyLogos.length - 4}
+          {project.technologyLogos.length > 3 && (
+            <span className="inline-flex items-center rounded-md bg-[#F5F5F5] px-2 py-1 text-[11px] font-medium text-[#525252] border border-black/10">
+              +{project.technologyLogos.length - 3} more
             </span>
           )}
         </div>
@@ -169,7 +166,7 @@ function ProjectCard({
             </GlowButton>
             <GlowButton
               variant="secondary"
-              className="h-10"
+              className="h-10 !text-[#111111] !bg-[#F5F5F5] !border-black/15 hover:!bg-[#E52421] hover:!text-white hover:!border-[#E52421]"
               onClick={() => onOpenDetails(project)}
             >
               Details
@@ -224,31 +221,28 @@ function PreviewModal({ project, onClose }: { project: Project; onClose: () => v
         ref={dialogRef}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative h-64 w-full overflow-hidden bg-ink-900 sm:h-80">
-          <img
-            alt={`${project.category} banner`}
-            className="absolute inset-0 h-full w-full object-cover"
-            src={project.bannerImage}
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
+        <div className="relative h-56 w-full overflow-hidden bg-[#F7F7F7] sm:h-64">
+          <ProjectBanner
+            title={project.title}
+            category={project.category}
+            technologyLogos={project.technologyLogos}
+            variant="modal"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-[#0B1120]/60 to-transparent" />
           <button
             aria-label="Close preview"
-            className="absolute right-4 top-4 z-20 grid size-10 place-items-center rounded-sm border border-white/10 bg-black/40 text-white outline-none backdrop-blur-md transition hover:bg-white/20 hover:border-white/20 focus-visible:ring-2 focus-visible:ring-neon-blue transition duration-base ease-premium"
+            className="absolute right-4 top-4 z-20 grid size-10 place-items-center rounded-sm border border-black/10 bg-white/90 text-[#111111] outline-none backdrop-blur-md transition hover:bg-[#E52421] hover:text-white hover:border-[#E52421] focus-visible:ring-2 focus-visible:ring-[#E52421] transition duration-base ease-premium"
             onClick={onClose}
             ref={closeButtonRef}
             type="button"
           >
             <X aria-hidden="true" className="size-5" />
           </button>
-          <div className="absolute bottom-6 left-6 right-6">
-            <p className="text-eyebrow font-semibold uppercase text-neon-cyan drop-shadow-glass">
+          <div className="absolute bottom-6 left-6 right-6 z-10">
+            <p className="text-eyebrow font-semibold uppercase text-[#E52421]">
               {project.engineeringBranch}
             </p>
             <h2
-              className="mt-2 text-2xl font-bold leading-tight text-white sm:text-4xl drop-shadow-glass"
+              className="mt-2 text-2xl font-bold leading-tight text-[#111111] sm:text-4xl"
               id="preview-modal-title"
             >
               {project.title}
@@ -256,18 +250,47 @@ function PreviewModal({ project, onClose }: { project: Project; onClose: () => v
           </div>
         </div>
 
-        <div className="p-6 sm:p-8 text-white/80">
-          <p className="text-base leading-relaxed">
-            {project.description}
-          </p>
+        <div className="p-6 sm:p-8 bg-white text-[#262626]">
+          {(() => {
+            const overview = getProjectOverview(project);
+            return (
+              <div className="space-y-4">
+                <p className="text-base leading-relaxed text-[#1F1F1F]">
+                  {overview.summary}
+                </p>
+                <div>
+                  <h4 className="text-sm font-semibold text-[#111111] mb-2.5 uppercase tracking-wider">
+                    Key Features
+                  </h4>
+                  <ul className="space-y-2 text-sm leading-relaxed text-[#404040]">
+                    {overview.keyFeatures.map((feat) => (
+                      <li key={feat.title} className="flex items-start gap-2.5">
+                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#E52421]" />
+                        <span>
+                          <strong className="text-[#111111] font-semibold">{feat.title}:</strong>{" "}
+                          {feat.detail}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <p className="text-sm leading-relaxed text-[#525252] pt-1">
+                  {overview.conclusion}
+                </p>
+              </div>
+            );
+          })()}
           <div className="mt-8">
-            <h4 className="text-sm font-semibold text-white mb-4 uppercase tracking-wider">
+            <h4 className="text-sm font-semibold text-[#111111] mb-3 uppercase tracking-wider">
               Core Technologies
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.technologyLogos.map((tech) => (
-                <div key={tech} className="flex items-center justify-center size-10 rounded-md bg-white/5 border border-white/10">
-                   <TechLogo technology={tech} showLabel={false} iconClassName="size-6" />
+                <div
+                  key={tech}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#F5F5F5] px-3 py-1.5 border border-black/10"
+                >
+                  <TechLogo technology={tech} showLabel={true} iconClassName="size-4 shrink-0" className="text-xs font-medium text-[#262626]" />
                 </div>
               ))}
             </div>
@@ -606,6 +629,7 @@ export function ProjectVaultSection() {
              <GlowButton
                 onClick={handleLoadMore}
                 variant="outline"
+                className="!text-[#111111] !bg-[#F5F5F5] !border-black/15 hover:!bg-[#E52421] hover:!text-white hover:!border-[#E52421]"
                 icon={ArrowRight}
                 iconPosition="right"
              >

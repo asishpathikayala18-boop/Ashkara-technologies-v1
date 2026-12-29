@@ -189,73 +189,6 @@ const domains: Domain[] = [
     projects: ["Phishing Detector", "Password Auditor", "Log Analyzer"],
     industryApplications: ["Finance", "Defense", "Corporate", "IT Services"],
     careerOpportunities: ["Security Analyst", "Penetration Tester", "Cyber Engineer"]
-  },
-
-  // OUTER ORBIT (Slowest Speed)
-  {
-    id: "ece",
-    orbit: "outer",
-    angle: 15,
-    radius: 30,
-    name: "ECE",
-    iconPath: "/icons/engineering/electronics.svg",
-    imagePath: "/images/engineering/electronics-communication.webp",
-    description: "Prototype electronic systems with embedded logic, signal processing, and hardware interfaces.",
-    technologies: [
-      { name: "Arduino", logoPath: "/logos/arduino.svg" },
-      { name: "C++", logoPath: "/logos/cpp-svgrepo-com.svg" },
-    ],
-    projects: ["Signal Monitor", "RFID System", "Gesture Robot"],
-    industryApplications: ["Telecom", "Automotive", "Aerospace", "Consumer Electronics"],
-    careerOpportunities: ["Electronics Engineer", "Embedded Engineer", "Design Engineer"]
-  },
-  {
-    id: "eee",
-    orbit: "outer",
-    angle: 105,
-    radius: 30,
-    name: "EEE",
-    iconPath: "/icons/engineering/electrical.svg",
-    imagePath: "/images/engineering/electrical-engineering.webp",
-    description: "Engineer power, control, energy monitoring, and electrical automation project systems.",
-    technologies: [
-      { name: "Arduino", logoPath: "/logos/arduino.svg" },
-    ],
-    projects: ["Energy Meter", "Load Controller", "Solar Tracker"],
-    industryApplications: ["Energy", "Manufacturing", "Automotive", "Construction"],
-    careerOpportunities: ["Electrical Engineer", "Control Engineer", "Power Engineer"]
-  },
-  {
-    id: "mechanical",
-    orbit: "outer",
-    angle: 195,
-    radius: 30,
-    name: "Mechanical",
-    iconPath: "/icons/engineering/mechanical .svg",
-    imagePath: "/images/engineering/mechanical-engineering.webp",
-    description: "Model, simulate, and present mechanical systems with automation-ready engineering thinking.",
-    technologies: [
-      { name: "Python", logoPath: "/logos/python.svg" },
-    ],
-    projects: ["Robotic Arm", "Gearbox Model", "Thermal Study"],
-    industryApplications: ["Automotive", "Aerospace", "Manufacturing", "Robotics"],
-    careerOpportunities: ["Mechanical Engineer", "Design Engineer", "Robotics Engineer"]
-  },
-  {
-    id: "civil",
-    orbit: "outer",
-    angle: 285,
-    radius: 30,
-    name: "Civil",
-    iconPath: "/icons/engineering/civil.svg",
-    imagePath: "/images/engineering/civil-engineering.webp",
-    description: "Develop blueprint-inspired planning, structural analysis, and sustainability project concepts.",
-    technologies: [
-      { name: "AutoCAD", logoPath: "/logos/autocad.svg" },
-    ],
-    projects: ["Smart Parking", "Structural Plan", "Water Network"],
-    industryApplications: ["Construction", "Urban Planning", "Transportation", "Environment"],
-    careerOpportunities: ["Civil Engineer", "Structural Engineer", "Urban Planner"]
   }
 ];
 
@@ -587,7 +520,7 @@ function AshKaraOS({ selectedDomain }: { selectedDomain: Domain | null }) {
   }, [selectedDomain, displayDomain]);
 
   return (
-    <div className="relative mx-auto flex h-[820px] w-full max-w-[380px] flex-col overflow-hidden rounded-[3rem] border-[8px] border-ink-950 bg-ink-950 shadow-[0_30px_60px_rgba(0,0,0,0.7),inset_0_0_20px_rgba(255,255,255,0.05)] ring-1 ring-white/20">
+    <div className="relative mx-auto flex h-[820px] w-full max-w-[380px] flex-col overflow-hidden rounded-[3rem] border-[8px] border-[#E5E5E5] bg-white shadow-xl ring-1 ring-black/10">
       {/* Android Status Bar */}
       <div className="absolute inset-x-0 top-0 z-50 flex items-center justify-between px-6 pt-3 pb-2 bg-gradient-to-b from-ink-950/90 to-transparent">
         <LiveClock />
@@ -696,9 +629,9 @@ export function EngineeringUniverseSection() {
               domains={domains} 
             />
 
-            {/* Desktop & Tablet Orbit View */}
+            {/* Orbit View (Responsive for all screen sizes) */}
             <div 
-              className="hidden md:flex relative w-full max-w-[600px] aspect-square rounded-full items-center justify-center transition-transform duration-300 md:scale-90 lg:scale-100"
+              className="flex relative w-full max-w-[600px] aspect-square rounded-full items-center justify-center transition-transform duration-300 scale-90 lg:scale-100"
               style={{ containerType: 'inline-size' }}
             >
               

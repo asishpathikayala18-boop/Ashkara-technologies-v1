@@ -33,10 +33,6 @@ const rotatingTitles = [
   "Machine Learning",
   "Cyber Security",
   "Cloud Computing",
-  "ECE Projects",
-  "EEE Projects",
-  "Mechanical Projects",
-  "Civil Projects",
   "Android Development",
 ] as const;
 
@@ -75,7 +71,7 @@ function AnimatedHeading() {
   const words = ["Build", "Projects", "That"];
 
   return (
-    <h1 className="mt-7 text-balance text-[clamp(2.5rem,5.5vw,5rem)] font-semibold leading-[0.92] text-ink-50 lg:text-left">
+    <h1 className="mt-7 text-balance text-[clamp(2.5rem,5.5vw,5rem)] font-semibold leading-[0.92] text-[#111111] lg:text-left">
       <span className="block">
         {words.map((word, index) => (
           <motion.span
@@ -97,7 +93,9 @@ function AnimatedHeading() {
         initial={{ opacity: 0, y: 28 }}
         transition={{ delay: 0.28, duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
       >
-        <GradientText>Build Careers.</GradientText>
+        <span className="bg-gradient-to-r from-[#E52421] via-[#F25C54] to-[#1F1F1F] bg-clip-text text-transparent">
+          Build Careers.
+        </span>
       </motion.span>
     </h1>
   );
@@ -140,12 +138,12 @@ function HeroStats() {
     <dl className="grid gap-3 sm:grid-cols-2 lg:text-left mt-8">
       {heroStats.map((stat) => (
         <motion.div
-          className="rounded-md border border-white/10 bg-white/[0.055] p-4 shadow-glass backdrop-blur-xl transition duration-base ease-premium hover:border-neon-blue/40 hover:bg-white/[0.08]"
+          className="rounded-md border border-black/10 bg-[#F5F5F5] p-4 shadow-sm transition duration-base ease-premium hover:border-[#E52421]/40 hover:bg-[#EFEFEF]"
           key={stat}
           whileHover={{ y: -3 }}
         >
           <dt className="sr-only">Platform capability</dt>
-          <dd className="text-sm font-semibold text-ink-50">{stat}</dd>
+          <dd className="text-sm font-semibold text-[#111111]">{stat}</dd>
         </motion.div>
       ))}
     </dl>
@@ -484,7 +482,7 @@ function LiveSlideshow() {
   
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % 7);
+      setIndex((i) => (i + 1) % 5);
     }, 7000);
     return () => clearInterval(timer);
   }, []);
@@ -495,9 +493,7 @@ function LiveSlideshow() {
       {index === 1 && <SlideAI key="1" />}
       {index === 2 && <SlideIoT key="2" />}
       {index === 3 && <SlideCloud key="3" />}
-      {index === 4 && <SlideMechanical key="4" />}
-      {index === 5 && <SlideCivil key="5" />}
-      {index === 6 && <SlideVision key="6" />}
+      {index === 4 && <SlideVision key="4" />}
     </AnimatePresence>
   );
 }
@@ -619,32 +615,28 @@ export function HeroSection() {
             <motion.div variants={fadeUp}>
               <AnimatedHeading />
             </motion.div>
-            <motion.p variants={fadeUp} className="mt-6 min-h-8 text-lead font-medium text-ink-200">
-              Premium builds for <RotatingTitle />
+            <motion.p variants={fadeUp} className="mt-6 min-h-8 text-lead font-medium text-[#262626]">
+              <span className="silver-chrome font-semibold">Premium builds</span> for <RotatingTitle />
             </motion.p>
-            <motion.p variants={fadeUp} className="mt-5 text-body text-ink-300 max-w-xl">
-              Build industry-level engineering projects with complete source code, documentation,
+            <motion.p variants={fadeUp} className="mt-5 text-body text-[#525252] max-w-xl">
+              Build industry-level IT &amp; software projects with complete source code, documentation,
               GitHub guidance, deployment support, and modern technologies for students across
-              Computer Science, Electronics, Electrical, Mechanical, Civil, IoT and Artificial Intelligence.
+              Computer Science, AI &amp; Machine Learning, Data Science, MERN Stack, Cloud Computing, Cyber Security, and IoT.
             </motion.p>
             
             <motion.div variants={fadeUp} className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap items-center" id="contact">
               <CTAButton href="/contact" icon={Rocket}>
                 Start My Project
               </CTAButton>
-              <GlowButton href={siteConfig.whatsapp} icon={MessageCircle} variant="secondary">
+              <GlowButton href={siteConfig.whatsapp} icon={MessageCircle} variant="secondary" className="!text-[#111111] !bg-[#F5F5F5] !border-black/15 hover:!bg-[#E52421] hover:!text-white hover:!border-[#E52421]">
                 Chat on WhatsApp
               </GlowButton>
             </motion.div>
             
-            <motion.div variants={fadeUp} className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink-300">
-              <a className="inline-flex items-center gap-2 rounded-sm outline-none transition hover:text-white focus-visible:ring-2 focus-visible:ring-neon-blue transition duration-base ease-premium" href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}>
+            <motion.div variants={fadeUp} className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[#404040]">
+              <a className="inline-flex items-center gap-2 rounded-sm outline-none transition hover:text-[#E52421] focus-visible:ring-2 focus-visible:ring-[#E52421] transition duration-base ease-premium" href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}>
                 <PhoneCall aria-hidden="true" className="size-4 text-neon-cyan" />
                 {siteConfig.phone}
-              </a>
-              <a className="inline-flex items-center gap-2 rounded-sm outline-none transition hover:text-white focus-visible:ring-2 focus-visible:ring-neon-blue transition duration-base ease-premium" href={siteConfig.instagram} rel="noreferrer" target="_blank">
-                <Instagram aria-hidden="true" className="size-4 text-neon-cyan" />
-                @ashkaratechnologies
               </a>
               <a className="inline-flex items-center gap-2 rounded-sm outline-none transition hover:text-white focus-visible:ring-2 focus-visible:ring-neon-blue transition duration-base ease-premium" href={`mailto:${siteConfig.email}`}>
                 <Mail aria-hidden="true" className="size-4 text-neon-cyan" />

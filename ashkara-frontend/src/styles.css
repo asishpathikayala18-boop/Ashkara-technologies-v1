@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  background: #050816;
+  color-scheme: light;
+  background: #ffffff;
+  color: #0a0a0a;
   font-synthesis: none;
   text-rendering: geometricPrecision;
   -webkit-font-smoothing: antialiased;
@@ -24,9 +25,10 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at 18% 0%, rgb(0 163 255 / 0.12), transparent 32rem),
-    radial-gradient(circle at 78% 12%, rgb(139 92 246 / 0.16), transparent 34rem),
-    #050816;
+    radial-gradient(circle at 18% 0%, rgb(229 36 33 / 0.06), transparent 32rem),
+    radial-gradient(circle at 78% 12%, rgb(242 92 84 / 0.05), transparent 34rem),
+    #ffffff;
+  color: #0a0a0a;
   font-family:
     Inter,
     ui-sans-serif,
@@ -43,6 +45,21 @@ a {
 }
 
 ::selection {
-  background: rgb(0 163 255 / 0.28);
-  color: #ffffff;
+  background: rgb(229 36 33 / 0.2);
+  color: #1f1f1f;
+}
+
+/* Clean light-mode base */
+body {
+  background-color: #ffffff;
+  color: #1f1f1f;
+}
+
+/* Subtle metallic silver-chrome highlight for key terminology */
+.silver-chrome {
+  background: linear-gradient(135deg, #262626 0%, #6b7280 42%, #9ca3af 55%, #262626 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 1px 10px rgba(156, 163, 175, 0.25);
 }

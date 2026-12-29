@@ -149,16 +149,6 @@ export function ContactPage() {
                 Call Now <ArrowRight className="size-4" />
               </a>
             </GlassCard>
-
-            {/* Instagram Card */}
-            <GlassCard variant="project" className="flex flex-col items-center justify-center p-8 group text-center border-white/10 hover:border-pink-500/40 transition duration-base ease-premium">
-              <GlowIcon icon={Instagram} glowColor="violet" size="lg" className="mb-6 group-hover:scale-110 !border-pink-500/20 data-[selected=false]:group-hover:border-pink-500/50 transition duration-base ease-premium" />
-              <h3 className="text-xl font-bold text-white mb-2">Instagram</h3>
-              <p className="text-sm text-white/60 mb-6">@ashkaratechnologies</p>
-              <a href={siteConfig.instagram} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-pink-500 font-bold text-sm group-hover:translate-x-1 transition-transform transition duration-base ease-premium">
-                Follow Us <ArrowRight className="size-4" />
-              </a>
-            </GlassCard>
           </div>
         </section>
 
@@ -205,11 +195,10 @@ export function ContactPage() {
                     <label className="text-sm font-medium text-white/80">Engineering Branch *</label>
                     <select required name="branch" value={formData.branch} onChange={handleChange} className="w-full h-12 px-4 rounded-xl bg-[#0B1120] border border-white/10 text-white focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors appearance-none transition duration-base ease-premium">
                       <option value="" disabled>Select Branch</option>
-                      <option value="Computer Science">Computer Science</option>
-                      <option value="Electronics & Communication">Electronics & Communication</option>
-                      <option value="Electrical Engineering">Electrical Engineering</option>
-                      <option value="Mechanical Engineering">Mechanical Engineering</option>
-                      <option value="Civil Engineering">Civil Engineering</option>
+                      <option value="Computer Science">Computer Science &amp; Engineering</option>
+                      <option value="Information Technology">Information Technology (IT)</option>
+                      <option value="AI & Data Science">AI &amp; Data Science</option>
+                      <option value="Cyber Security">Cyber Security</option>
                       <option value="Other">Other</option>
                     </select>
                   </div>

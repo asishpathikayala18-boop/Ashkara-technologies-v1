@@ -11,7 +11,6 @@ export function FloatingContactDock() {
   const links = [
     { name: "WhatsApp", icon: MessageCircle, href: siteConfig.whatsapp, color: "text-emerald-400", bgHover: "hover:bg-emerald-400/20", borderHover: "hover:border-emerald-400/40" },
     { name: "Email", icon: Mail, href: `mailto:${siteConfig.email}`, color: "text-neon-cyan", bgHover: "hover:bg-neon-cyan/20", borderHover: "hover:border-neon-cyan/40" },
-    { name: "Instagram", icon: Instagram, href: siteConfig.instagram, color: "text-pink-500", bgHover: "hover:bg-pink-500/20", borderHover: "hover:border-pink-500/40" },
   ];
 
   return (

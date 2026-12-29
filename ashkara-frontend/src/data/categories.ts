@@ -8,10 +8,6 @@ export const CATEGORIES = [
   "Cloud Computing",
   "Cyber Security",
   "Internet of Things",
-  "Electronics (ECE)",
-  "Electrical (EEE)",
-  "Mechanical Engineering",
-  "Civil Engineering",
 ] as const;
 
 export type FilterCategory = (typeof CATEGORIES)[number];

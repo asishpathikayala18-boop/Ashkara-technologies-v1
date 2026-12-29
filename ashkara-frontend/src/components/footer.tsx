@@ -27,9 +27,6 @@ export function Footer() {
               Practical engineering projects, complete source code, and deployment guidance for BTech, MTech, and degree students across India.
             </p>
             <div className="flex gap-4">
-              <a href={siteConfig.instagram} target="_blank" rel="noreferrer" className="size-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-pink-500 hover:border-pink-500/50 hover:bg-pink-500/10 hover:-translate-y-1 transition-all duration-300 transition duration-base ease-premium">
-                <Instagram className="size-5" />
-              </a>
               <a href={`mailto:${siteConfig.email}`} className="size-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-neon-cyan hover:border-neon-cyan/50 hover:bg-neon-cyan/10 hover:-translate-y-1 transition-all duration-300 transition duration-base ease-premium">
                 <Mail className="size-5" />
               </a>

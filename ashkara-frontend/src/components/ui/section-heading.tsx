@@ -43,13 +43,13 @@ export const SectionHeading = forwardRef<HTMLDivElement, SectionHeadingProps>(
         
         <motion.h2 
           variants={fadeUp} 
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-white mb-6"
+          className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111111] mb-6"
         >
           {title}
         </motion.h2>
 
         {children && (
-          <motion.div variants={fadeUp} className="text-lg text-white/60 leading-relaxed">
+          <motion.div variants={fadeUp} className="text-lg text-[#525252] leading-relaxed">
             {children}
           </motion.div>
         )}

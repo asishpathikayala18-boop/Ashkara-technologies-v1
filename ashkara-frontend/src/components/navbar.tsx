@@ -61,13 +61,13 @@ function Logo() {
           />
           <motion.path
             d="M11 17H21M13.5 22H18.5"
-            stroke="#37e6ff"
+            stroke="#E52421"
             strokeLinecap="round"
             strokeWidth="1.8"
             animate={shouldReduceMotion ? undefined : { opacity: [0.55, 1, 0.55] }}
             transition={{ duration: 2.2, ease: "easeInOut", repeat: Infinity }}
           />
-          <circle cx="7" cy="24" fill="#00a3ff" r="1.8" />
+          <circle cx="7" cy="24" fill="#E52421" r="1.8" />
           <circle cx="16" cy="6" fill="#b45cff" r="1.8" />
           <circle cx="25" cy="24" fill="#37e6ff" r="1.8" />
           <defs>

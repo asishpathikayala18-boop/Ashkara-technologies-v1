@@ -171,41 +171,14 @@ function SolutionsBackground() {
 
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(135deg,#030711_0%,#061326_48%,#050816_100%)]" />
+      <div className="absolute inset-0 bg-[#FFFFFF]" />
       <motion.div
         animate={shouldReduceMotion ? undefined : { backgroundPosition: ["0px 0px", "48px 48px"] }}
-        className="absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgb(55_230_255_/_0.14)_1px,transparent_1px),linear-gradient(90deg,rgb(139_92_246_/_0.13)_1px,transparent_1px)] [background-size:48px_48px]"
+        className="absolute inset-0 opacity-[0.35] [background-image:linear-gradient(rgb(0_0_0_/_0.04)_1px,transparent_1px),linear-gradient(90deg,rgb(0_0_0_/_0.04)_1px,transparent_1px)] [background-size:48px_48px]"
         transition={{ duration: 28, ease: "linear", repeat: Infinity }}
       />
-      <svg className="absolute inset-0 h-full w-full opacity-[0.14]" role="presentation" viewBox="0 0 1200 820">
-        <path d="M80 185H260V118H438V242H638V154H850V284H1110" fill="none" stroke="#37e6ff" strokeWidth="1.2" />
-        <path d="M120 642H320V520H510V602H724V468H930V560H1100" fill="none" stroke="#8b5cf6" strokeWidth="1.1" />
-        <path d="M260 118V520M638 154V468M930 284V560" fill="none" stroke="#00a3ff" strokeWidth="0.9" />
-        {[80, 260, 438, 638, 850, 1110, 120, 320, 510, 724, 930, 1100].map((cx, index) => (
-          <circle
-            cx={cx}
-            cy={[185, 118, 242, 154, 284, 284, 642, 520, 602, 468, 560, 560][index]}
-            fill={index % 2 === 0 ? "#37e6ff" : "#8b5cf6"}
-            key={`${cx}-${index}`}
-            r="3.8"
-          />
-        ))}
-      </svg>
-      {Array.from({ length: 20 }, (_, index) => (
-        <motion.span
-          animate={shouldReduceMotion ? undefined : { opacity: [0.18, 0.7, 0.18], y: [0, -16, 0] }}
-          className="absolute size-1 rounded-full bg-neon-cyan/70"
-          key={index}
-          style={{
-            left: `${6 + ((index * 19) % 88)}%`,
-            top: `${12 + ((index * 23) % 76)}%`,
-          }}
-          transition={{ delay: index * 0.12, duration: 4.8 + (index % 4), ease: "easeInOut", repeat: Infinity }}
-        />
-      ))}
-      <div className="absolute left-[-16rem] top-24 h-[36rem] w-[36rem] rounded-full bg-neon-blue/14 blur-3xl" />
-      <div className="absolute bottom-[-18rem] right-[-10rem] h-[42rem] w-[42rem] rounded-full bg-neon-violet/14 blur-3xl" />
-      <div className="absolute left-1/2 top-1/2 h-[24rem] w-[58rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-neon-cyan/8 blur-3xl" />
+      <div className="absolute left-[-16rem] top-24 h-[36rem] w-[36rem] rounded-full bg-[#E52421]/5 blur-3xl" />
+      <div className="absolute bottom-[-18rem] right-[-10rem] h-[42rem] w-[42rem] rounded-full bg-[#F25C54]/5 blur-3xl" />
     </div>
   );
 }
@@ -234,8 +207,7 @@ function SolutionPanel({ solution, index }: { solution: Solution; index: number 
   return (
     <motion.article
       className={cn(
-        "group relative flex h-full flex-col overflow-hidden rounded-lg border border-white/10 bg-white/[0.055] p-3 shadow-glass backdrop-blur-xl outline-none transition duration-base ease-premium hover:-translate-y-2 hover:border-neon-blue/35 focus-within:border-neon-blue/45 focus-within:shadow-glow",
-        tone.glow,
+        "group relative flex h-full flex-col overflow-hidden rounded-lg border border-black/10 bg-white p-3 shadow-sm outline-none transition duration-base ease-premium hover:-translate-y-2 hover:border-[#E52421]/35 hover:shadow-md focus-within:border-[#E52421]/45",
       )}
       initial="hidden"
       transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : index * 0.04, ease: [0.22, 1, 0.36, 1] }}
@@ -248,24 +220,24 @@ function SolutionPanel({ solution, index }: { solution: Solution; index: number 
         <span className={cn("absolute inset-x-6 bottom-0 h-px bg-gradient-to-r", tone.line)} />
       </span>
       <SolutionBanner solution={solution} />
-      <div className="flex flex-1 flex-col p-3 pt-6">
-        <h3 className="text-xl font-semibold leading-tight text-white">{solution.title}</h3>
-        <p className="mt-3 text-sm leading-6 text-ink-300">{solution.description}</p>
-        <div className="mt-5 flex flex-wrap gap-2">
+      <div className="flex flex-1 flex-col p-3 pt-5">
+        <h3 className="text-xl font-bold leading-tight text-[#111111]">{solution.title}</h3>
+        <p className="mt-2.5 text-sm leading-6 text-[#525252]">{solution.description}</p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {solution.technologies.map((technology) => (
-            <div key={technology} className="flex items-center justify-center size-8 rounded-md bg-white/5 border border-white/10 group-hover:border-neon-blue/20 transition duration-base ease-premium">
-              <TechLogo technology={technology} showLabel={false} iconClassName="size-5" />
+            <div key={technology} className="inline-flex items-center gap-1.5 rounded-md bg-[#F5F5F5] px-2.5 py-1 border border-black/10">
+              <TechLogo technology={technology} showLabel={true} iconClassName="size-3.5 shrink-0" className="text-[11px] font-medium text-[#262626]" />
             </div>
           ))}
         </div>
         <GlowButton
           href={solution.href}
           variant="outline"
-          className={cn("mt-6 h-11 w-fit", tone.icon)}
+          className="mt-6 h-10 w-fit !border-[#E52421]/30 !bg-[#E52421]/5 !text-[#E52421] hover:!bg-[#E52421] hover:!text-white"
           icon={ArrowRight}
           iconPosition="right"
         >
-          <span className={cn("bg-gradient-to-r bg-clip-text text-transparent", tone.gradient)}>Learn More</span>
+          Learn More
         </GlowButton>
       </div>
     </motion.article>
