@@ -407,7 +407,7 @@ function DomainScreen({ domain }: { domain: Domain }) {
             }}
           />
         </div>
-        <h2 className="text-2xl font-bold leading-tight text-white">{domain.name}</h2>
+        <h2 className="text-2xl font-bold leading-tight text-[#111111]">{domain.name}</h2>
         <p className="mt-2 text-sm leading-relaxed text-[#404040]">{domain.description}</p>
       </motion.div>
 
@@ -418,7 +418,7 @@ function DomainScreen({ domain }: { domain: Domain }) {
           <div className="flex flex-wrap gap-2">
             {domain.technologies.map((tech) => (
               <div
-                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-white shadow-glass backdrop-blur-md hover:border-white/20 transition-colors transition duration-base ease-premium"
+                className="flex items-center gap-2 rounded-lg border border-black/10 bg-[#F5F5F5] px-3 py-1.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#E52421]/30 transition duration-base ease-premium"
                 key={tech.name}
               >
                 <TechLogo technology={tech.name} showLabel={false} iconClassName="size-4" />
@@ -434,7 +434,7 @@ function DomainScreen({ domain }: { domain: Domain }) {
           <div className="grid grid-cols-1 gap-2">
             {domain.projects.map((proj) => (
               <div
-                className="rounded-lg border border-white/10 bg-gradient-to-r from-white/[0.05] to-transparent px-4 py-2.5 text-sm font-medium text-white shadow-glass"
+                className="rounded-lg border border-black/10 bg-[#F5F5F5] px-4 py-2.5 text-sm font-semibold text-[#111111]"
                 key={proj}
               >
                 {proj}
@@ -450,7 +450,7 @@ function DomainScreen({ domain }: { domain: Domain }) {
             <div className="flex flex-wrap gap-1.5">
               {domain.industryApplications.map((ind) => (
                 <span
-                  className="rounded bg-neon-blue/10 border border-neon-blue/30 px-2 py-1 text-[10px] font-semibold text-neon-blue shadow-[0_0_8px_rgba(0,163,255,0.2)]"
+                  className="rounded bg-[#E52421]/10 border border-[#E52421]/30 px-2 py-1 text-[10px] font-semibold text-[#E52421]"
                   key={ind}
                 >
                   {ind}
@@ -474,9 +474,9 @@ function DomainScreen({ domain }: { domain: Domain }) {
         </motion.div>
 
         {/* Build With AshKara */}
-        <GlassCard variant="feature" className="p-5">
-          <h4 className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-white">
-            <Sparkles className="size-4 text-neon-cyan animate-pulse" /> Build With AshKara
+        <GlassCard variant="feature" className="p-5 bg-[#F5F5F5] border border-black/10">
+          <h4 className="mb-4 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+            <Sparkles className="size-4 text-[#E52421]" /> Build With AshKara
           </h4>
           <div className="grid grid-cols-2 gap-y-3 gap-x-2">
             {[
@@ -489,9 +489,9 @@ function DomainScreen({ domain }: { domain: Domain }) {
               "Viva Prep",
               "Guidance",
             ].map((item) => (
-              <div className="flex items-center gap-2 text-xs text-white font-medium" key={item}>
-                <div className="flex size-4 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/50">
-                  <Check className="size-2.5 shrink-0 text-emerald-400" />
+              <div className="flex items-center gap-2 text-xs text-[#1F1F1F] font-semibold" key={item}>
+                <div className="flex size-4 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-600/40">
+                  <Check className="size-2.5 shrink-0 text-emerald-700" />
                 </div>
                 {item}
               </div>
