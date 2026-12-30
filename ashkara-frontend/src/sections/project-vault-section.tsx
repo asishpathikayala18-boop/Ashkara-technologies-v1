@@ -362,7 +362,7 @@ function DetailsModal({ project, onClose }: { project: Project; onClose: () => v
           <h2 className="mt-2 text-3xl font-bold leading-tight text-white" id="details-modal-title">
             {project.title}
           </h2>
-          <p className="mt-6 text-base text-white/70">{project.description}</p>
+          <p className="mt-6 text-base text-white/90">{project.description}</p>
         </div>
 
         <div className="mt-8 grid gap-5 md:grid-cols-2">
@@ -386,7 +386,7 @@ function DetailsModal({ project, onClose }: { project: Project; onClose: () => v
                <Package aria-hidden="true" className="size-4 text-neon-cyan" />
                Project Architecture & Features
              </h4>
-             <p className="mt-3 text-sm text-white/70">
+             <p className="mt-3 text-sm text-white/90">
                 This project is built around a scalable architecture using modern frameworks. It implements secure patterns, performant design, and provides all necessary boilerplate and core logic for academic or industrial use.
              </p>
           </div>

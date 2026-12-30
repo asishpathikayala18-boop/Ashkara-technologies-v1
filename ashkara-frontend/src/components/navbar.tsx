@@ -122,7 +122,7 @@ function DesktopMenu({ activeHref, onNavigate }: { activeHref: string; onNavigat
                     }
                   />
                 ) : null}
-                <span className={cn("relative", isCurrent && "text-white")}>{item.label}</span>
+                <span className={cn("relative", isCurrent && "text-[#E52421] font-semibold")}>{item.label}</span>
                 <span className="absolute inset-x-4 bottom-1 h-px origin-left scale-x-0 rounded-full bg-[linear-gradient(90deg,#00a3ff,#b45cff)] opacity-0 transition duration-base ease-premium group-hover:scale-x-100 group-hover:opacity-100" />
               </>
             );
@@ -337,7 +337,7 @@ export function Navbar() {
                       className={cn(
                         "block rounded-md border border-white/10 bg-white/[0.055] px-5 py-5 text-2xl font-semibold text-ink-100 outline-none transition duration-base ease-premium hover:border-neon-blue/30 hover:bg-white/[0.09] hover:text-white focus-visible:ring-2 focus-visible:ring-neon-blue",
                         activeHref === item.href || (index === 0 && activeHref === "")
-                          ? "border-neon-blue/30 bg-neon-blue/10 text-white shadow-glow"
+                          ? "border-[#E52421]/40 bg-[#E52421]/10 text-[#111111] font-semibold"
                           : "",
                       )}
                       href={item.href}

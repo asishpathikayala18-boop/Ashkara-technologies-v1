@@ -23,7 +23,7 @@ export function Footer() {
               </div>
               <span className="tracking-tight">{siteConfig.companyName}</span>
             </Link>
-            <p className="text-white/60 mb-8 max-w-sm leading-relaxed">
+            <p className="text-white/85 mb-8 max-w-sm leading-relaxed">
               Practical engineering projects, complete source code, and deployment guidance for BTech, MTech, and degree students across India.
             </p>
             <div className="flex gap-4">
@@ -39,7 +39,7 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="text-lg font-bold text-white mb-6">Quick Links</h3>
-            <ul className="space-y-4 text-white/60">
+            <ul className="space-y-4 text-white/85">
               <li><Link to="/" className="hover:text-neon-cyan transition-colors flex items-center gap-2 group transition duration-base ease-premium"><ArrowRight className="size-3 text-neon-cyan/0 group-hover:text-neon-cyan transition-colors transition duration-base ease-premium" /> Home</Link></li>
               <li><Link to="/about" className="hover:text-neon-cyan transition-colors flex items-center gap-2 group transition duration-base ease-premium"><ArrowRight className="size-3 text-neon-cyan/0 group-hover:text-neon-cyan transition-colors transition duration-base ease-premium" /> About Us</Link></li>
               <li><Link to="/#project-vault" className="hover:text-neon-cyan transition-colors flex items-center gap-2 group transition duration-base ease-premium"><ArrowRight className="size-3 text-neon-cyan/0 group-hover:text-neon-cyan transition-colors transition duration-base ease-premium" /> Project Library</Link></li>
@@ -52,7 +52,7 @@ export function Footer() {
           {/* Domains */}
           <div>
             <h3 className="text-lg font-bold text-white mb-6">Engineering</h3>
-            <ul className="space-y-4 text-white/60">
+            <ul className="space-y-4 text-white/85">
               <li><Link to="/projects?category=web-development" className="hover:text-neon-cyan transition-colors flex items-center gap-2 group transition duration-base ease-premium"><ArrowRight className="size-3 text-neon-cyan/0 group-hover:text-neon-cyan transition-colors transition duration-base ease-premium" /> Web Development</Link></li>
               <li><Link to="/projects?category=machine-learning" className="hover:text-neon-cyan transition-colors flex items-center gap-2 group transition duration-base ease-premium"><ArrowRight className="size-3 text-neon-cyan/0 group-hover:text-neon-cyan transition-colors transition duration-base ease-premium" /> Machine Learning</Link></li>
               <li><Link to="/projects?category=iot" className="hover:text-neon-cyan transition-colors flex items-center gap-2 group transition duration-base ease-premium"><ArrowRight className="size-3 text-neon-cyan/0 group-hover:text-neon-cyan transition-colors transition duration-base ease-premium" /> IoT & Embedded</Link></li>
@@ -64,7 +64,7 @@ export function Footer() {
           {/* Contact */}
           <div>
             <h3 className="text-lg font-bold text-white mb-6">Contact Us</h3>
-            <ul className="space-y-4 text-white/60">
+            <ul className="space-y-4 text-white/85">
               <li className="flex items-start gap-3">
                 <MapPin className="size-5 shrink-0 text-neon-blue mt-0.5" />
                 <span>{siteConfig.address}</span>
@@ -75,7 +75,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="size-5 shrink-0 text-neon-cyan mt-0.5" />
-                <span>{siteConfig.email}</span>
+                <span className="break-all">{siteConfig.email}</span>
               </li>
             </ul>
             <div className="mt-8">
@@ -87,7 +87,7 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/40">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/75">
           <p>© {new Date().getFullYear()} {siteConfig.companyName}. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors transition duration-base ease-premium">Privacy Policy</Link>

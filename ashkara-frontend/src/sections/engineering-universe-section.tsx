@@ -304,7 +304,7 @@ function LiveClock() {
   }, []);
 
   return (
-    <span suppressHydrationWarning className="text-[0.65rem] font-medium text-white/80 tracking-wide w-12 text-center">
+    <span suppressHydrationWarning className="text-[0.65rem] font-semibold text-[#111111] tracking-wide w-12 text-center">
       {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
     </span>
   );
@@ -356,13 +356,13 @@ function DefaultWelcomeScreen() {
       <GlassCard variant="default" className="mb-6 w-full p-5 text-left">
         <p className="mb-3 text-xs font-bold uppercase text-neon-cyan tracking-wider">System Capabilities</p>
         <ul className="space-y-3">
-          <li className="flex items-center gap-3 text-sm text-white/90">
+          <li className="flex items-center gap-3 text-sm text-[#111111]">
             <CheckCircle2 className="size-4 text-neon-blue drop-shadow-[0_0_8px_rgba(0,163,255,0.6)]" /> 12 Engineering Domains
           </li>
-          <li className="flex items-center gap-3 text-sm text-white/90">
+          <li className="flex items-center gap-3 text-sm text-[#111111]">
             <CheckCircle2 className="size-4 text-neon-blue drop-shadow-[0_0_8px_rgba(0,163,255,0.6)]" /> Modern Technology Stack
           </li>
-          <li className="flex items-center gap-3 text-sm text-white/90">
+          <li className="flex items-center gap-3 text-sm text-[#111111]">
             <CheckCircle2 className="size-4 text-neon-blue drop-shadow-[0_0_8px_rgba(0,163,255,0.6)]" /> 150+ Project Architecture
           </li>
         </ul>
@@ -408,7 +408,7 @@ function DomainScreen({ domain }: { domain: Domain }) {
           />
         </div>
         <h2 className="text-2xl font-bold leading-tight text-white">{domain.name}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-white/70">{domain.description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#404040]">{domain.description}</p>
       </motion.div>
 
       <div className="mt-6 space-y-7 px-6">
@@ -463,7 +463,7 @@ function DomainScreen({ domain }: { domain: Domain }) {
             <ul className="space-y-2">
               {domain.careerOpportunities.map((car) => (
                 <li
-                  className="flex items-center gap-2 text-xs font-medium text-white/80 before:size-1 before:rounded-full before:bg-white/40"
+                  className="flex items-center gap-2 text-xs font-medium text-[#262626] before:size-1 before:rounded-full before:bg-[#E52421]"
                   key={car}
                 >
                   {car}
@@ -528,7 +528,7 @@ function AshKaraOS({ selectedDomain }: { selectedDomain: Domain | null }) {
            <div className="size-2 rounded-full bg-white/20" />
            <div className="size-2 rounded-full bg-white/20" />
         </div> {/* Dynamic Island */}
-        <div className="flex items-center gap-1.5 text-white/90 w-12 justify-end">
+        <div className="flex items-center gap-1.5 text-[#111111] w-12 justify-end">
           <Signal className="size-3.5" />
           <Wifi className="size-3.5" />
           <Battery className="size-3.5" />
