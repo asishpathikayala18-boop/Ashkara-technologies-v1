@@ -158,6 +158,7 @@ export function ContactPage() {
             <div className="absolute inset-0 bg-radial-grid bg-[length:24px_24px] opacity-[0.03]" />
             <div className="relative z-10">
               <SectionHeading
+                tone="dark"
                 title="Project Inquiry Form"
                 subtitle=""
                 gradient="cyan"

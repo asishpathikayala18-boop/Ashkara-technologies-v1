@@ -7,6 +7,7 @@ type SectionHeadingProps = Omit<HTMLMotionProps<"div">, "ref"> & {
   subtitle?: string;
   gradient?: "blue" | "cyan" | "violet" | "emerald";
   align?: "left" | "center" | "right";
+  tone?: "light" | "dark";
   className?: string;
   children?: ReactNode;
 };
@@ -17,7 +18,7 @@ const fadeUp = {
 };
 
 export const SectionHeading = forwardRef<HTMLDivElement, SectionHeadingProps>(
-  ({ className, title, subtitle, gradient = "blue", align = "left", children, ...props }, ref) => {
+  ({ className, title, subtitle, gradient = "blue", align = "left", tone = "light", children, ...props }, ref) => {
     return (
       <motion.div
         ref={ref}
@@ -43,13 +44,22 @@ export const SectionHeading = forwardRef<HTMLDivElement, SectionHeadingProps>(
         
         <motion.h2 
           variants={fadeUp} 
-          className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#111111] mb-6"
+          className={cn(
+            "text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6",
+            tone === "dark" ? "text-white" : "text-[#111111]"
+          )}
         >
           {title}
         </motion.h2>
 
         {children && (
-          <motion.div variants={fadeUp} className="text-lg text-[#525252] leading-relaxed">
+          <motion.div
+            variants={fadeUp}
+            className={cn(
+              "text-lg leading-relaxed",
+              tone === "dark" ? "text-white/80" : "text-[#525252]"
+            )}
+          >
             {children}
           </motion.div>
         )}

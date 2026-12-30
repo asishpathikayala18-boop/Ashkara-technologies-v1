@@ -107,6 +107,7 @@ export function AboutPage() {
         {/* CORE VALUES */}
         <section className="py-24 border-y border-white/5 bg-[#080D18]/50">
           <SectionHeading
+            tone="dark"
             title="Our Core Values"
             subtitle="The principles that guide our engineering process."
             gradient="blue"
@@ -133,6 +134,7 @@ export function AboutPage() {
         {/* TIMELINE */}
         <section className="py-32">
           <SectionHeading
+            tone="dark"
             title="Our Journey"
             subtitle="The evolution of AshKara Technologies."
             gradient="violet"
@@ -146,6 +148,7 @@ export function AboutPage() {
         {/* TECH ECOSYSTEM */}
         <section className="py-24 border-y border-white/5 bg-[#080D18]/50">
           <SectionHeading
+            tone="dark"
             title="Our Technology Ecosystem"
             subtitle="The tools and frameworks we use to build the future."
             gradient="cyan"
