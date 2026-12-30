@@ -193,9 +193,9 @@ const domains: Domain[] = [
 ];
 
 const ORBIT_CONFIG = {
-  inner: { duration: 45, radius: 20, borderClass: "border-white/10" },
-  middle: { duration: 70, radius: 33, borderClass: "border-white/5 border-dashed" },
-  outer: { duration: 95, radius: 46, borderClass: "border-white/5" }
+  inner: { duration: 60, radius: 29, borderClass: "border-black/10" },
+  middle: { duration: 85, radius: 43, borderClass: "border-black/10 border-dashed" },
+  outer: { duration: 110, radius: 48, borderClass: "border-black/5" }
 } as const;
 
 function MobileEngineeringUniverse({ 
@@ -650,7 +650,7 @@ export function EngineeringUniverseSection() {
 
               {/* Central Core */}
               <button
-                className="absolute z-40 flex size-[150px] items-center justify-center rounded-full bg-ink-950/60 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.8),inset_0_0_20px_rgba(55,230,255,0.15)] transition-transform duration-500 hover:scale-105 outline-none group border border-white/10 transition duration-base ease-premium"
+                className="absolute z-40 flex size-[116px] items-center justify-center rounded-full bg-white shadow-lg transition-transform duration-500 hover:scale-105 outline-none group border border-black/10 transition duration-base ease-premium"
                 onClick={() => setSelectedDomain(null)}
                 title="Return to AshKara OS Home"
               >
