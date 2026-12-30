@@ -356,13 +356,13 @@ function DefaultWelcomeScreen() {
       <GlassCard variant="default" className="mb-6 w-full p-5 text-left">
         <p className="mb-3 text-xs font-bold uppercase text-neon-cyan tracking-wider">System Capabilities</p>
         <ul className="space-y-3">
-          <li className="flex items-center gap-3 text-sm text-[#111111]">
+          <li className="flex items-center gap-3 text-sm text-white">
             <CheckCircle2 className="size-4 text-neon-blue drop-shadow-[0_0_8px_rgba(0,163,255,0.6)]" /> 12 Engineering Domains
           </li>
-          <li className="flex items-center gap-3 text-sm text-[#111111]">
+          <li className="flex items-center gap-3 text-sm text-white">
             <CheckCircle2 className="size-4 text-neon-blue drop-shadow-[0_0_8px_rgba(0,163,255,0.6)]" /> Modern Technology Stack
           </li>
-          <li className="flex items-center gap-3 text-sm text-[#111111]">
+          <li className="flex items-center gap-3 text-sm text-white">
             <CheckCircle2 className="size-4 text-neon-blue drop-shadow-[0_0_8px_rgba(0,163,255,0.6)]" /> 150+ Project Architecture
           </li>
         </ul>
@@ -629,9 +629,9 @@ export function EngineeringUniverseSection() {
               domains={domains} 
             />
 
-            {/* Orbit View (Responsive for all screen sizes) */}
+            {/* Desktop & Tablet Orbit View */}
             <div 
-              className="flex relative w-full max-w-[600px] aspect-square rounded-full items-center justify-center transition-transform duration-300 scale-90 lg:scale-100"
+              className="hidden md:flex relative w-full max-w-[600px] aspect-square rounded-full items-center justify-center transition-transform duration-300 md:scale-90 lg:scale-100"
               style={{ containerType: 'inline-size' }}
             >
               
