@@ -284,7 +284,7 @@ function MobileEngineeringUniverse({
             
             <span className={cn(
               "absolute top-full mt-1.5 text-[9px] font-bold text-center leading-tight tracking-wider uppercase w-20 transition-all duration-300",
-              isSelected ? "text-neon-cyan drop-shadow-[0_0_5px_rgba(55,230,255,0.8)]" : "text-white/70"
+              isSelected ? "text-[#E52421] font-extrabold" : "text-[#111111]"
             )}>
               {domain.name}
             </span>
@@ -350,7 +350,7 @@ function DefaultWelcomeScreen() {
           />
         ))}
       </div>
-      <h3 className="mb-2 text-2xl font-bold tracking-tight text-white">Engineering Universe</h3>
+      <h3 className="mb-2 text-2xl font-bold tracking-tight text-[#111111]">Engineering Universe</h3>
       <p className="mb-8 text-sm text-ink-300">Explore Industry-Level Engineering Domains</p>
 
       <GlassCard variant="default" className="mb-6 w-full p-5 text-left">
@@ -610,7 +610,7 @@ export function EngineeringUniverseSection() {
         <div className="mb-16 text-center lg:text-left">
           <p className="text-eyebrow font-semibold uppercase text-neon-cyan">Engineering Universe</p>
           <h2
-            className="mt-3 text-4xl font-semibold leading-tight text-white sm:text-5xl"
+            className="mt-3 text-4xl font-semibold leading-tight text-[#111111] sm:text-5xl"
             id="engineering-universe-title"
           >
             Explore The Core
@@ -760,7 +760,7 @@ export function EngineeringUniverseSection() {
                         <div 
                           className={cn(
                             "text-[11px] font-bold tracking-widest uppercase drop-shadow-glass",
-                            isSelected ? "text-neon-cyan drop-shadow-[0_0_8px_rgba(55,230,255,0.8)]" : "text-white/80 group-hover:text-white"
+                            isSelected ? "text-[#E52421] font-extrabold" : "text-[#111111] group-hover:text-[#E52421]"
                           )}
                           style={getLabelStyle(domain.angle)}
                         >
